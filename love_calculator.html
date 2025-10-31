@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Calculator 💘</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ff758c, #ff7eb3);
+    }
+
+    .hearts, .explosion {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: rgba(255, 255, 255, 0.8);
+      transform: rotate(45deg);
+      animation: float 8s infinite ease-in;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(45deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #fff;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 20px;
+      background: linear-gradient(90deg, #ff6a88, #ff99ac);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1.2rem;
+      padding: 10px 30px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #ff99ac, #ff6a88);
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 1.4rem;
+      color: #fff;
+      font-weight: bold;
+      display: none;
+      transition: opacity 0.5s;
+    }
+
+    .loading {
+      margin-top: 20px;
+      display: none;
+      color: #fff;
+      font-size: 1.2rem;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .toggle-music {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #fff;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .toggle-music:hover {
+      transform: scale(1.1);
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts"></div>
+  <div class="explosion"></div>
+
+  <button class="toggle-music" onclick="toggleMusic()">🎵</button>
+
+  <div class="container">
+    <h1>💘 Love Calculator 💘</h1>
+    <input type="text" id="name1" placeholder="Your Name" />
+    <input type="text" id="name2" placeholder="Partner's Name" />
+    <br />
+    <button onclick="calculateLove()">💞 Calculate</button>
+    <div class="loading" id="loading">💫 Calculating love... 💫</div>
+    <div class="result" id="result"></div>
+    <audio id="loveSound" src="https://www.fesliyanstudios.com/play-mp3/387" preload="auto" loop></audio>
+  </div>
+
+  <script>
+    // Floating hearts
+    const heartsContainer = document.querySelector('.hearts');
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 6 + Math.random() * 4 + 's';
+      heart.style.backgroundColor = `rgba(255, ${150 + Math.random() * 100}, ${180 + Math.random() * 50}, 0.8)`;
+      heartsContainer.appendChild(heart);
+    }
+
+    const loveSound = document.getElementById('loveSound');
+    let musicPlaying = false;
+
+    function toggleMusic() {
+      musicPlaying = !musicPlaying;
+      if (musicPlaying) loveSound.play();
+      else loveSound.pause();
+    }
+
+    function createHeartExplosion() {
+      const explosion = document.querySelector('.explosion');
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = '50%';
+        heart.style.top = '50%';
+        heart.style.width = '10px';
+        heart.style.height = '10px';
+        heart.style.backgroundColor = `rgba(255, ${150 + Math.random() * 100}, ${180 + Math.random() * 50}, 0.8)`;
+        heart.style.animation = `explode 1.5s ease-out forwards`;
+        heart.style.transform = `rotate(45deg) translate(${(Math.random() - 0.5) * 200}px, ${(Math.random() - 0.5) * 200}px)`;
+        explosion.appendChild(heart);
+        setTimeout(() => heart.remove(), 1500);
+      }
+    }
+
+    function calculateLove() {
+      const name1 = document.getElementById('name1').value.trim();
+      const name2 = document.getElementById('name2').value.trim();
+      const resultDiv = document.getElementById('result');
+      const loading = document.getElementById('loading');
+
+      if (name1 === '' || name2 === '') {
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = 'Please enter both names 💬';
+        return;
+      }
+
+      resultDiv.style.display = 'none';
+      loading.style.display = 'block';
+
+      setTimeout(() => {
+        const combined = name1.toLowerCase() + name2.toLowerCase();
+        let score = 0;
+        for (let i = 0; i < combined.length; i++) {
+          score += combined.charCodeAt(i);
+        }
+
+        // Force the score to always be between 70 and 100
+        score = 70 + (score % 31);
+
+        let message = '';
+        if (score > 95) message = "A match made in heaven! 💍✨";
+        else if (score > 85) message = "A beautiful and strong connection! 💞";
+        else if (score > 75) message = "A wonderful bond full of love! 🌹";
+        else message = "A promising love — it’s meant to be 💫";
+
+        loading.style.display = 'none';
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `
+          💖 The love score between <b>${name1}</b> and <b>${name2}</b> is 
+          <span style="color:#ffe066">${score}%</span><br>${message}
+        `;
+        createHeartExplosion();
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
